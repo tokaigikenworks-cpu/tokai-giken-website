@@ -660,6 +660,50 @@
     500 12px "DM Mono",
     monospace;
 }
+.service-shortcuts,
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+.service-shortcuts .text-link,
+.service-actions .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  line-height: 1.7;
+}
+.service-list article[id],
+#price-guide {
+  scroll-margin-top: 110px;
+}
+.consultation-faq {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.consultation-faq details {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.consultation-faq summary {
+  cursor: pointer;
+  font-weight: 500;
+  line-height: 1.8;
+}
+.consultation-faq details p {
+  margin: 16px 0 0;
+  color: #5b574f;
+  font-size: 14px;
+}
+.consultation-faq summary:focus-visible,
+.service-shortcuts a:focus-visible,
+.service-actions a:focus-visible {
+  outline: 2px solid var(--orange-text);
+  outline-offset: 4px;
+}
 @media (min-width: 981px) and (max-width: 1120px) {
   .process-heading {
     grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
