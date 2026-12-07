@@ -11,6 +11,11 @@ if (menuButton && header) {
 
 const contactForm = document.querySelector('form[action="/api/contact"]');
 
+// Analytics must never prevent an inquiry, including when a blocker interferes.
+const trackContactError = (type) => {
+  try { window.tokaiAnalytics?.error(type); } catch (_) { /* Nonessential measurement. */ }
+};
+
 if (contactForm) {
   const submitButton = contactForm.querySelector('.submit');
   const status = contactForm.querySelector('.form-status');
@@ -76,6 +81,7 @@ if (contactForm) {
   };
 
   const showFileLimitError = () => {
+    trackContactError('attachment_limit');
     status.textContent = '添付ファイルは最大10点、1ファイル10MB、合計20MB以内にしてください。';
     status.className = 'form-status error';
     status.setAttribute('role', 'alert');
@@ -135,6 +141,7 @@ if (contactForm) {
     event.preventDefault();
     if (submitting) return;
     if (!contactForm.checkValidity()) {
+      trackContactError('validation');
       contactForm.reportValidity();
       status.textContent = '必須項目を入力し、入力内容を確認してください。';
       status.className = 'form-status error';
@@ -173,8 +180,15 @@ if (contactForm) {
       }
 
       const query = result.inquiryId ? `?id=${encodeURIComponent(result.inquiryId)}` : '';
+      try {
+        await Promise.race([
+          window.tokaiAnalytics?.lead(),
+          new Promise((resolve) => setTimeout(resolve, 850))
+        ]);
+      } catch (_) { /* Successful receipt still proceeds if analytics fails. */ }
       window.location.assign(`contact-complete.html${query}`);
     } catch (error) {
+      trackContactError('request_failed');
       status.textContent = error.message;
       status.className = 'form-status error';
       status.setAttribute('role', 'alert');
