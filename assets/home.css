@@ -1,0 +1,26 @@
+/* Homepage layout: selected work first, with concise engineering information. */
+.home-page .hero { min-height: min(680px, calc(100svh - 86px)); }
+.home-page .hero-copy { padding-top: 80px; padding-bottom: 80px; }
+.home-page .hero h1 { font-size: clamp(40px, 5.2vw, 75px); }
+.home-page .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.home-page .work-card.featured { grid-column: auto; }
+.home-page .work-copy { padding: 20px 24px 24px; }
+.home-page .process-copy { min-height: 0; }
+.home-details { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: flex-end; margin-top: 28px; }
+.home-details a { display: inline-flex; align-items: center; min-height: 44px; }
+.home-page .contact-band { background: var(--soft); color: var(--ink); border-top: 1px solid var(--line); }
+.home-page .contact-band .eyebrow { color: var(--orange-text); }
+.home-page .contact-band h2 { font-size: clamp(24px, 3vw, 36px); }
+.home-page .contact-band .button { min-width: 190px; padding: 16px 28px; }
+@media (min-width: 741px) and (max-width: 980px) {
+  .home-page .process-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .home-page .hero { min-height: 0; }
+  .home-page .hero-copy { padding: 42px 7vw 38px; }
+  .home-page .hero h1 { font-size: clamp(38px, 10vw, 58px); }
+  .home-page .hero .lead { font-size: 14px; }
+  .home-page .works-grid { grid-template-columns: 1fr; gap: 20px; }
+  .home-page .work-copy { padding: 18px 20px 20px; }
+  .home-details { justify-content: flex-start; }
+}
