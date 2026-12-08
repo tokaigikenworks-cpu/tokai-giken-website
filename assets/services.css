@@ -5,13 +5,21 @@
 .service-page .page-hero > p, .process-page .page-hero > p { max-width: 44em; }
 .service-capabilities.section { padding-top: 24px; padding-bottom: 42px; }
 .capability-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 32px; padding: 42px 0; border-bottom: 1px solid var(--line); }
-.capability-row[id], #vehicle-fitting { scroll-margin-top: 110px; }
+.capability-row[id], .technical-card[id], #technologies, #vehicle-fitting { scroll-margin-top: 110px; }
 .capability-index span { display: block; color: var(--orange-text); font: 400 38px 'DM Mono', monospace; }
 .capability-index small { display: block; margin-top: 10px; color: #6b655b; font: 400 10px 'DM Mono', monospace; letter-spacing: .08em; }
 .capability-body h2 { font-size: clamp(23px, 2.5vw, 34px); margin-bottom: 16px; }
 .capability-body > p { max-width: 52em; font-size: 15px; color: #514d45; margin-bottom: 18px; }
 .capability-body ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; padding-left: 20px; font-size: 14px; }
 .capability-body .capability-note { font-size: 12px; margin: 16px 0 0; }
+.technical-capabilities { border-top: 1px solid var(--line); }
+.technical-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.technical-card { min-width: 0; border-top: 2px solid #c5beb1; padding-top: 22px; }
+.technical-card h3 { font-size: 20px; font-weight: 500; line-height: 1.5; margin-bottom: 16px; }
+.technical-card > p:not(.sheet-code) { font-size: 14px; color: #514d45; margin-bottom: 18px; }
+.technical-card ul { padding-left: 20px; font-size: 13px; }
+.technical-card li + li { margin-top: 8px; }
+.technical-card > p.capability-note { font-size: 12px; margin: 16px 0 0; }
 .service-next { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px 24px; padding-top: 28px; }
 .service-next > span { font-size: 12px; color: #655e54; }
 .service-next .text-link { display: inline-flex; align-items: center; min-height: 44px; }
@@ -64,6 +72,7 @@
   .capability-index small { margin: 0; }
   .capability-body ul { grid-template-columns: 1fr; }
   .capability-body > p { font-size: 14px; }
+  .technical-grid { grid-template-columns: 1fr; gap: 30px; }
   .service-next { justify-content: flex-start; }
   .application-grid { grid-template-columns: 1fr; gap: 18px; }
   .application-grid img { aspect-ratio: 16 / 9; }
