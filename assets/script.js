@@ -32,6 +32,22 @@ if (contactForm) {
   let selectedFiles = [];
   let submitting = false;
 
+  const vehicleToggle = contactForm.querySelector('[data-vehicle-toggle]');
+  const vehicleField = contactForm.querySelector('#vehicle-field');
+  const vehicleInput = contactForm.querySelector('[name="vehicle"]');
+  if (vehicleToggle && vehicleField && vehicleInput) {
+    // Preserve restored input, but omit vehicle details from unrelated inquiries.
+    vehicleToggle.checked = Boolean(vehicleInput.value);
+    const syncVehicleField = () => {
+      vehicleField.hidden = !vehicleToggle.checked;
+      vehicleInput.disabled = !vehicleToggle.checked;
+    };
+    vehicleToggle.closest('label').hidden = false;
+    vehicleToggle.addEventListener('change', syncVehicleField);
+    window.addEventListener('pageshow', syncVehicleField);
+    syncVehicleField();
+  }
+
   const fileKey = (file) => [file.name, file.size, file.type, file.lastModified].join(':');
   const formatFileSize = (bytes) => {
     if (bytes < 1024) return `${bytes} B`;

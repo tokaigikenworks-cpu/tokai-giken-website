@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="3Dスキャン・CAD設計・試作の相談と見積依頼。写真・図面・3Dデータを添付できます。お問い合わせの時点では、正式な発注や料金は発生しません。">
+  <meta name="description" content="設計・試作、現物の3Dデータ化、デジタルアーカイブのお問い合わせ・見積依頼。対象物や資料の写真・図面・3Dデータを添付できます。お問い合わせ時点では発注や料金は発生しません。">
   <meta name="robots" content="index,follow">
   <meta name="site-version" content="v8">
   <link rel="canonical" href="https://tokai-giken.com/contact">
-  <title>3Dスキャン・CAD設計・試作の相談・見積依頼 | トカイ技研</title>
+  <title>お問い合わせ・見積依頼 | トカイ技研</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/project.css">
   <link rel="stylesheet" href="assets/analytics.css">
+  <link rel="stylesheet" href="assets/contact.css">
 </head>
 <body>
   <header class="site-header">
@@ -30,8 +31,8 @@
   <main>
     <section class="page-hero contact-hero">
       <p class="eyebrow">CONTACT</p>
-      <h1>ご相談内容を、<br>分かる範囲でお送りください。</h1>
-      <p>整理されていない相談でも大丈夫です。<br>対象物や取付場所が分かる写真があると、確認が進めやすくなります。</p>
+      <h1>お問い合わせ・見積依頼</h1>
+      <p>設計・試作、現物の3Dデータ化、資料の記録に関するお問い合わせを受け付けています。<br>対象物・資料の概要と、ご希望の作業や納品物をご記入ください。</p>
     </section>
 
     <section class="section form-section">
@@ -41,19 +42,22 @@
         <label class="honeypot" aria-hidden="true">ウェブサイト<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         <div class="form-grid">
           <label>お名前 <b>必須</b><input required type="text" name="name" autocomplete="name"></label>
-          <label>会社名・屋号<input type="text" name="company" autocomplete="organization"></label>
+          <label>会社・団体名<input type="text" name="company" autocomplete="organization"></label>
           <label>メールアドレス <b>必須</b><input required type="email" name="email" autocomplete="email"></label>
           <label>希望納期<input type="text" name="deadline" placeholder="例：○月中、未定"></label>
         </div>
-        <label>相談内容 <b>必須</b><textarea required name="message" rows="7" placeholder="何を作りたいか、困っていること、使う場面などを自由に書いてください。"></textarea></label>
+        <label>お問い合わせ内容 <b>必須</b><textarea required name="message" rows="7" placeholder="目的、ご希望の作業・納品物、対象物や資料の状態・点数など。未定の項目は省略できます。"></textarea></label>
+        <label>対象物・資料名<input type="text" name="object" placeholder="例：製品筐体、既存部品、収蔵資料・民具"></label>
         <div class="form-grid">
-          <label>対象物<input type="text" name="object" placeholder="例：センターコンソール、商品スタンド"></label>
-          <label>車種・型式<input type="text" name="vehicle" placeholder="車両以外の場合は空欄で構いません"></label>
-          <label>予算感 <span class="optional">任意</span><small class="field-help">未定でも構いません。内容に合う進め方を判断するための目安です。</small><select name="budget"><option value="">選択してください</option><option>2万円未満</option><option>2〜5万円</option><option>5〜10万円</option><option>10〜20万円</option><option>20〜30万円</option><option>30万円以上</option><option>未定</option></select></label>
+          <label>ご予算 <span class="optional">任意</span><small class="field-help">未定の場合は「未定」を選択できます。</small><select name="budget"><option value="">選択してください</option><option>2万円未満</option><option>2〜5万円</option><option>5〜10万円</option><option>10〜20万円</option><option>20〜30万円</option><option>30万円以上</option><option>未定</option></select></label>
           <label>3Dデータの有無<select name="data"><option value="">選択してください</option><option>ある</option><option>ない</option><option>わからない</option></select></label>
         </div>
+        <div class="vehicle-details">
+          <label class="vehicle-toggle" hidden><input type="checkbox" data-vehicle-toggle aria-controls="vehicle-field">車両に関する依頼</label>
+          <label id="vehicle-field">車種・型式<input type="text" name="vehicle" placeholder="車両に関する依頼の場合のみ記入"></label>
+        </div>
         <div class="file-field">
-          <label class="file-label">写真・参考資料を添付<input type="file" name="attachment" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.pdf,.stl,.step,.stp" multiple><small>対象物・取付場所・参考イメージが分かる写真があると確認しやすくなります。最大10点、1ファイル10MB、合計20MBまで。</small></label>
+          <label class="file-label">写真・参考資料を添付<input type="file" name="attachment" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.pdf,.stl,.step,.stp" multiple><small>対象物・資料の全体や細部が分かる写真、図面、参考データなど。最大10点、1ファイル10MB、合計20MBまで。</small></label>
           <div class="selected-files" hidden>
             <div class="selected-files-header">
               <p class="selected-files-summary" aria-live="polite"></p>

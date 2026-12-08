@@ -38,6 +38,22 @@ const selectedFiles = form.querySelector('.selected-files');
 const selectedFilesList = form.querySelector('.selected-files-list');
 const clearFiles = form.querySelector('.clear-files');
 
+const vehicleToggle = form.querySelector('[data-vehicle-toggle]');
+const vehicleField = form.querySelector('#vehicle-field');
+const vehicleInput = form.querySelector('[name="vehicle"]');
+assert.equal(vehicleField.hidden, true, 'non-vehicle inquiries start without vehicle fields');
+assert.equal(vehicleInput.disabled, true);
+vehicleToggle.click();
+assert.equal(vehicleField.hidden, false, 'vehicle details become available when selected');
+vehicleInput.value = 'テスト車種';
+assert.equal(new dom.window.FormData(form).get('vehicle'), 'テスト車種');
+vehicleToggle.click();
+assert.equal(vehicleField.hidden, true);
+assert.equal(new dom.window.FormData(form).has('vehicle'), false, 'hidden vehicle values must not be submitted');
+vehicleToggle.click();
+assert.equal(vehicleInput.value, 'テスト車種', 'toggling back preserves the user input');
+vehicleToggle.click();
+
 const chooseFiles = (...files) => {
   Object.defineProperty(fileInput, 'files', {
     configurable: true,
@@ -137,6 +153,7 @@ chooseFiles(firstFile, secondFile);
 submit.click();
 
 assert.equal(fetchCalls, 1, 'explicit button click submits once');
+assert.equal(fetchBody.has('vehicle'), false, 'non-vehicle requests exclude previously entered vehicle details');
 assert.equal(selectedFilesList.children.length, 2, 'selected files remain visible while sending');
 assert.deepEqual(
   fetchBody.getAll('attachment').map((file) => file.name),
