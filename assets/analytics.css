@@ -19,3 +19,8 @@
 .privacy-copy { max-width: 900px; margin-inline: auto; }
 .privacy-copy h2 { margin-top: 32px; }
 .privacy-copy p { margin-block: 16px; }
+@media (max-width: 740px) {
+  footer { flex-wrap: wrap; gap: 24px; }
+  footer .brand { flex-shrink: 0; }
+  footer .privacy-links { flex-basis: 100%; order: 3; }
+}
