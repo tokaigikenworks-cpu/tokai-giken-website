@@ -1,0 +1,16 @@
+.contact-hero h1 { font-size: clamp(29px, 4.5vw, 64px); line-height: 1.4; text-wrap: balance; }
+.contact-hero > p:last-child { max-width: 48em; }
+.form-section .vehicle-details [hidden] { display: none; }
+.form-section .vehicle-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.form-section .vehicle-toggle input { width: 18px; height: 18px; flex: 0 0 auto; margin: 0; padding: 0; accent-color: var(--ink); }
+.vehicle-details #vehicle-field { max-width: 420px; }
+.business-info { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 110px; }
+.business-info h2 { margin-bottom: 20px; font-size: 22px; }
+.business-info dl { margin: 0; font-size: 14px; }
+.business-info dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.business-info dt { color: #625b51; }
+.business-info dd { margin: 0; }
+.business-info dd span { display: block; margin-top: 5px; color: #625b51; font-size: 12px; }
+@media (max-width: 740px) {
+  .business-info dl > div { grid-template-columns: 80px minmax(0, 1fr); gap: 16px; }
+}

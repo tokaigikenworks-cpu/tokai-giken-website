@@ -3,13 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="トカイ技研は、現物計測・CAD設計・試作・加工先との技術調整を通じて、アイデアを製造に進められる設計情報へ整えます。">
+  <meta name="description" content="トカイ技研は製品・部品の設計、3Dスキャン、CAD再構築、試作・製造準備に対応。自主開発プロダクト、筐体・外装部品、現物からの再設計などの作例を紹介します。">
   <meta name="robots" content="index,follow">
   <meta name="site-version" content="v8">
   <link rel="canonical" href="https://tokai-giken.com/">
-  <title>トカイ技研 | 構想を、使える形へ。</title>
+  <title>製品・部品設計／3Dスキャン・試作支援 | トカイ技研</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/project.css">
+  <link rel="stylesheet" href="assets/analytics.css">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
   <header class="site-header">
@@ -26,15 +28,14 @@
     </nav>
   </header>
 
-  <main>
+  <main class="home-page">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">3D SCAN / CAD DESIGN / PROTOTYPE</p>
-        <h1>構想を、<br><em>使える形へ。</em></h1>
-        <p class="lead">現物やアイデアをもとに、<br>取付・使用条件と製造方法を整理。<br>設計・試作から、加工先との技術調整まで支援します。</p>
+        <h1>製品・部品の<br><em>設計・開発</em></h1>
+        <p class="lead">構造・筐体の設計、現物からのCAD再構築、<br>試作・製造準備に対応します。</p>
         <div class="actions">
-          <a class="button primary" href="/contact">相談する</a>
-          <a class="text-link" href="/service">できることを見る <span>→</span></a>
+          <a class="text-link" href="/service">サービス詳細 <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <figure class="hero-visual">
@@ -43,125 +44,62 @@
       </figure>
     </section>
 
-    <section class="intro section">
-      <p class="eyebrow">WHAT WE DO</p>
-      <div class="split-title">
-        <h2>既製品では収まらない<br>「あと少し」を設計する。</h2>
-        <p>現物・用途・取付条件をもとに、既製品では対応しきれない部品や治具を設計します。生産終了部品の再現検討や、取付部品・試作品の設計も、計測・CAD・試作を通して製造に進める情報へ整えます。</p>
+    <section class="section works-section">
+      <div class="section-head works-heading">
+        <div>
+          <p class="eyebrow">SELECTED WORKS</p>
+          <h2>開発・設計の作例</h2>
+        </div>
+        <p>自主開発プロダクト、現物からの再設計、筐体・外装部品などの作例を紹介します。</p>
       </div>
-    </section>
-
-    <section class="section dark service-teaser">
-      <div class="capability-heading">
-        <p class="eyebrow">CAPABILITIES</p>
-        <h2>写真・現物から、製造につながる設計へ。</h2>
-        <p class="capability-lead">分かる範囲の情報から確認します。</p>
-      </div>
-      <div class="capability-grid">
-        <article>
-          <span>01</span>
-          <h3>情報を送る</h3>
-          <p>写真・現物・図面・3Dデータのうち、用意できるものをお送りください。<br>一辺40cmを超える対象物は、原則として出張計測で対応します。</p>
+      <div class="works-grid">
+        <article class="work-card featured">
+          <div class="work-media"><img loading="lazy" decoding="async" src="assets/images/tou-installed.webp" alt="オリジナル車載プロダクト 燈"></div>
+          <div class="work-copy"><span>ORIGINAL PRODUCT / ELECTRONICS</span><h3>燈 — TOU —</h3><p>設計・電装・取付・外観までを一体で検討した自社開発プロダクト。</p></div>
         </article>
-        <article>
-          <span>02</span>
-          <h3>条件を確認する</h3>
-          <p>取付方法、干渉、使用環境、求める強度や見た目を確認します。</p>
+        <article class="work-card featured">
+          <div class="work-media"><img loading="lazy" decoding="async" src="assets/images/scan-reference.webp" alt="現物を起点にした3Dデータ化と設計検討"></div>
+          <div class="work-copy"><span>REVERSE ENGINEERING</span><h3>現物からの形状取得・再設計</h3><p>現物の形状計測と、取付面・周辺形状をもとにした再設計の検討。</p></div>
         </article>
-        <article>
-          <span>03</span>
-          <h3>製造へつなげる</h3>
-          <p>加工先へ渡す設計情報と製作用資料を整え、必要に応じて技術調整を行います。</p>
+        <article class="work-card featured">
+          <div class="work-media"><img loading="lazy" decoding="async" src="assets/images/freeform-design.webp" alt="自由曲面を用いたカバー設計"></div>
+          <div class="work-copy"><span>FREEFORM</span><h3>自由曲面・樹脂部品</h3><p>曲面形状や意匠面を含むカバー・外装部品の設計検討。</p></div>
+        </article>
+        <article class="work-card featured">
+          <div class="work-media work-media-electronics"><img loading="lazy" decoding="async" src="assets/images/電子部品含む開発.png" alt="電子回路基板の3DモデルとPCB設計画面"></div>
+          <div class="work-copy"><span>ELECTRONICS</span><h3>電子部品を含む開発</h3><p>筐体、取付、配線まわりを含めた設計検討。</p></div>
         </article>
       </div>
     </section>
 
     <section class="section process-showcase">
       <div class="section-head process-heading">
-        <div>
-          <p class="eyebrow">FROM SCAN TO PART</p>
-          <h2>現物から製造へ、<br>設計情報を整える。</h2>
-        </div>
-        <p>形状取得から確認・設計・試作・製造準備までを支援します。</p>
+        <div><p class="eyebrow">ENGINEERING</p><h2>設計・試作の工程</h2></div>
+        <p>対象物や開発段階に応じて、必要な工程を組み合わせます。</p>
       </div>
       <div class="process-grid">
         <article class="process-card">
-          <div class="process-media"><img src="assets/images/01_SCAN.png" alt="現物形状を3Dスキャンしている様子"></div>
-          <div class="process-copy"><span>01 / SCAN</span><h3>複雑形状をスキャンする</h3><p>現物の曲面・取付面・外形・周辺形状を3Dスキャンし、メッシュデータとして取得します。</p></div>
+          <div class="process-media"><img src="assets/images/01_SCAN.png" alt="現物形状の3Dスキャン" loading="lazy" decoding="async"></div>
+          <div class="process-copy"><span>01 / MEASUREMENT</span><h3>計測・形状確認</h3><p>現物の採寸・3Dスキャンにより、形状や取付条件を確認します。</p></div>
         </article>
         <article class="process-card">
-          <div class="process-media"><img src="assets/images/02_CHECK.png" alt="取得したメッシュ形状を確認している画面"></div>
-          <div class="process-copy"><span>02 / CHECK</span><h3>メッシュ形状を確認する</h3><p>取得したメッシュから、穴・取付面・周辺形状の位置関係や、複雑な曲面の読み取り状態を確認します。</p></div>
+          <div class="process-media"><img src="assets/images/03_CAD.png" alt="CADによる部品の再構築と設計" loading="lazy" decoding="async"></div>
+          <div class="process-copy"><span>02 / DESIGN</span><h3>構造・部品設計</h3><p>用途・仕様に応じた構造設計や、現物からのCAD再構築を行います。</p></div>
         </article>
         <article class="process-card">
-          <div class="process-media"><img src="assets/images/03_CAD.png" alt="メッシュをもとにCADで取付部を再構築している画面"></div>
-          <div class="process-copy"><span>03 / CAD</span><h3>CADで再構築する</h3><p>メッシュと実測情報をもとに、寸法確認・設計変更・加工検討に使えるCADへ再構築し、取付穴や固定構造を設計します。</p></div>
-        </article>
-        <article class="process-card">
-          <div class="process-media"><img src="assets/images/04_MOCK_DESIGN.png" alt="元形状をもとに用途に合わせた新しい形状を構成している画面"></div>
-          <div class="process-copy"><span>04 / MOCK DESIGN</span><h3>用途とデザインを整える</h3><p>用途、見た目、取付方法、製造方法を考慮し、希望イメージを反映しながら試作形状へまとめます。</p></div>
-        </article>
-        <article class="process-card">
-          <div class="process-media"><img src="assets/images/05_3D_PRINT.jpg" alt="3Dプリントした試作品を実車へ取り付けて確認している様子"></div>
-          <div class="process-copy"><span>05 / 3D PRINT</span><h3>試作して確認する</h3><p>3Dプリントで素早く形状を確認し、取付・干渉・使い勝手・見た目を確認します。</p></div>
-        </article>
-        <article class="process-card">
-          <div class="process-media"><img src="assets/images/06_PRODUCTION_SUPPORT.png" alt="シェーディング画像と寸法入り線画による製造準備資料" style="object-fit:contain"></div>
-          <div class="process-copy"><span>06 / PRODUCTION SUPPORT</span><h3>加工先に合わせて設計を整える</h3><p>採用する製造方法と加工先の設備・条件を確認し、加工先からの指摘に応じて形状や製作用資料を調整します。</p></div>
+          <div class="process-media"><img src="assets/images/05_3D_PRINT.jpg" alt="3Dプリント試作品の取付確認" loading="lazy" decoding="async"></div>
+          <div class="process-copy"><span>03 / PROTOTYPE</span><h3>試作・製造準備</h3><p>試作による形状・組付けの確認と、加工方法に合わせた設計調整を行います。</p></div>
         </article>
       </div>
-    </section>
-
-    <section class="section works-section">
-      <div class="section-head works-heading">
-        <div>
-          <p class="eyebrow">SELECTED WORKS</p>
-          <h2>作例・自主開発・設計検討</h2>
-        </div>
-        <p>形状・取付・製法を横断して検討した、作例と自主開発の記録です。</p>
-      </div>
-      <div class="works-grid">
-        <article class="work-card featured">
-          <div class="work-media"><img src="assets/images/tou-installed.webp" alt="オリジナル車載プロダクト 燈"></div>
-          <div class="work-copy"><span>ORIGINAL PRODUCT / ELECTRONICS</span><h3>燈 — TOU —</h3><p>設計・電装・取付・外観までを一体で検討した自社開発プロダクト。</p></div>
-        </article>
-        <article class="work-card featured">
-          <div class="work-media"><img src="assets/images/scan-reference.webp" alt="現物を起点にした3Dデータ化と設計検討"></div>
-          <div class="work-copy"><span>REVERSE ENGINEERING</span><h3>現物からの形状取得・再設計</h3><p>取付面と周辺形状を読み取り、次の設計に使えるデータへ整える検討。</p></div>
-        </article>
-        <article class="work-card compact">
-          <div class="work-media"><img src="assets/images/freeform-design.webp" alt="自由曲面を用いたカバー設計"></div>
-          <div class="work-copy"><span>FREEFORM</span><h3>自由曲面・樹脂部品</h3><p>曲面形状や意匠面を含むカバー・外装部品の設計検討。</p></div>
-        </article>
-        <article class="work-card compact">
-          <div class="work-media"><img src="assets/images/sheetmetal-design.webp" alt="板金ブラケットの設計"></div>
-          <div class="work-copy"><span>SHEET METAL</span><h3>板金・ブラケット</h3><p>固定方法や曲げ加工を見据えた板金部品の設計検討。</p></div>
-        </article>
-        <article class="work-card compact">
-          <div class="work-media"><img src="assets/images/truck-design.webp" alt="車両向け取付部品の構想設計"></div>
-          <div class="work-copy"><span>VEHICLE FITTING</span><h3>車両向け取付設計</h3><p>取付位置や干渉を確認し、車両に自然に収まる形を検討。</p></div>
-        </article>
-        <article class="work-card compact is-unpublished">
-          <div class="work-media empty-work-media" aria-hidden="true"></div>
-          <div class="work-copy"><span>FIXTURE DESIGN</span><h3>治具・補助部品</h3><p>作業や取付を補助するための形状を設計。</p></div>
-        </article>
-        <article class="work-card compact">
-          <div class="work-media work-media-industrial"><img src="assets/images/工業製品.png" alt="車両用補助灯の取付部品とCAD設計モデル"></div>
-          <div class="work-copy"><span>PRODUCT DESIGN</span><h3>工業製品・什器</h3><p>用途や設置条件に合わせた部品・什器の形状検討。</p></div>
-        </article>
-        <article class="work-card compact">
-          <div class="work-media work-media-electronics"><img src="assets/images/電子部品含む開発.png" alt="電子回路基板の3DモデルとPCB設計画面"></div>
-          <div class="work-copy"><span>ELECTRONICS</span><h3>電子部品を含む開発</h3><p>筐体、取付、配線まわりを含めた設計検討。</p></div>
-        </article>
-      </div>
+      <div class="home-details"><a class="text-link" href="/service">対応範囲・技術 <span aria-hidden="true">→</span></a><a class="text-link" href="/process">納品物・料金 <span aria-hidden="true">→</span></a></div>
     </section>
 
     <section class="contact-band">
       <div>
-        <p class="eyebrow">START WITH A CONVERSATION</p>
-        <h2>写真と分かる範囲の情報で、<br>確認を始めます。</h2>
+        <p class="eyebrow">CONTACT</p>
+        <h2>お問い合わせ・見積依頼</h2>
       </div>
-      <a class="button white" href="/contact">相談・見積を依頼する</a>
+      <a class="button primary" href="/contact">お問い合わせ</a>
     </section>
   </main>
 
@@ -170,8 +108,10 @@
       <span class="brand-mark" aria-hidden="true"><img src="assets/images/tokai-giken-mark.png" alt=""></span>
       <span class="brand-name">トカイ技研<small>TOKAI GIKEN</small></span>
     </a>
+    <div class="privacy-links"><a class="privacy-link" href="/privacy">プライバシー・アクセス解析</a><button class="analytics-settings" type="button" data-analytics-settings>アクセス解析の設定</button></div>
     <p>© TOKAI GIKEN</p>
   </footer>
+  <script src="assets/analytics.js"></script>
   <script src="assets/script.js"></script>
 </body>
 </html>
