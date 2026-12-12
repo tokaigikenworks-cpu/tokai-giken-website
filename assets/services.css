@@ -39,7 +39,7 @@
 .work-sheet { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); border: 1px solid #cbc6bc; background: #fff; }
 .sheet-work { padding: 26px 32px; }
 .sheet-code { color: var(--orange-text); font: 500 11px 'DM Mono', monospace; letter-spacing: .14em; margin: 0 0 12px; }
-.sheet-work h3 { font-size: clamp(20px, 2vw, 27px); line-height: 1.5; font-weight: 500; margin-bottom: 12px; }
+.sheet-work h2 { font-size: clamp(20px, 2vw, 27px); line-height: 1.5; font-weight: 500; margin-bottom: 12px; }
 .sheet-work > p:last-child { font-size: 14px; color: #585249; margin: 0; max-width: 38em; }
 .sheet-output { position: relative; border-left: 1px solid #d8d3c8; padding: 28px 32px; background: #efede6; display: flex; flex-direction: column; justify-content: center; }
 .sheet-output::before { content: '→'; position: absolute; left: -15px; top: 50%; transform: translateY(-50%); background: #efede6; border: 1px solid #d8d3c8; width: 30px; height: 30px; border-radius: 50%; text-align: center; line-height: 27px; color: #6e6557; }
@@ -50,7 +50,6 @@
 .sheet-price > span { font-size: 12px; color: #655e54; }
 .sheet-price strong { font-size: 24px; font-weight: 500; white-space: nowrap; }
 .sheet-fee-note, .order-note { color: #625b51; font-size: 12px; line-height: 1.9; margin: 24px 0 0; }
-.regeneration-fee-note { margin: 0 0 24px; }
 .order-flow { background: #e8e5de; }
 .order-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; padding: 0; margin: 0; }
 .order-steps li { border-top: 2px solid #c5beb1; padding-top: 20px; }

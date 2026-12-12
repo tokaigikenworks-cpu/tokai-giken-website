@@ -1,5 +1,8 @@
 /* Homepage layout: selected work first, with concise engineering information. */
 .home-page .hero { min-height: min(680px, calc(100svh - 86px)); }
+.home-page .hero-visual { min-width: 0; grid-template-rows: auto auto; align-content: center; }
+.home-page .hero-image { display: block; height: auto; }
+.home-page .hero-visual img { width: 92%; height: auto; margin-inline: auto; }
 .home-page .hero-copy { padding-top: 80px; padding-bottom: 80px; }
 .home-page .hero h1 { font-size: clamp(40px, 5.2vw, 75px); }
 .home-page .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
@@ -17,6 +20,7 @@
 }
 @media (max-width: 740px) {
   .home-page .hero { min-height: 0; }
+  .home-page .hero-visual img { width: 100%; }
   .home-page .hero-copy { padding: 42px 7vw 38px; }
   .home-page .hero h1 { font-size: clamp(38px, 10vw, 58px); }
   .home-page .hero .lead { font-size: 14px; }
