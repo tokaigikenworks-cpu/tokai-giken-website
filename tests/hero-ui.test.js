@@ -45,12 +45,31 @@ test('auto rotation follows all three domains; manual selection stops rotation',
 test('reduced motion disables autoplay, permits manual selection, and tracks preference changes', async () => {
   const s = setup(true);
   assert.equal(s.timers.size, 0);
-  assert.equal(s.doc.querySelector('[data-hero-pause]').disabled, true);
+  assert.equal(s.doc.querySelector('[data-hero-pause]').disabled, false);
   s.click(1); await s.flush(); assert.equal(s.active(), 'hero-cad');
   s.reduce(false); assert.equal(s.timers.size, 0); // Preserve manual pause.
   s.doc.querySelector('[data-hero-pause]').click(); assert.equal(s.timers.size, 1);
   s.reduce(true); assert.equal(s.timers.size, 0);
   s.dom.window.close();
+});
+
+test('reduced motion starts paused but explicit Play rotates every four seconds and Pause stops it', async () => {
+  const s = setup(true);
+  const play = s.doc.querySelector('[data-hero-pause]');
+  assert.equal(s.timers.size, 0);
+  assert.equal(play.textContent, '自動切替を再生');
+  play.focus(); play.click();
+  assert.equal(play.textContent, '一時停止');
+  await s.tick(); assert.equal(s.active(), 'hero-cad');
+  await s.tick(); assert.equal(s.active(), 'hero-development');
+  play.click(); assert.equal(s.timers.size, 0);
+  s.inView(false); s.inView(true); assert.equal(s.timers.size, 0);
+  play.click(); assert.equal(s.timers.size, 1);
+  s.reduce(false); s.reduce(true); assert.equal(s.timers.size, 0);
+  s.dom.window.close();
+  const fresh = setup(true);
+  assert.equal(fresh.timers.size, 0); // Playback permission never overrides future visits.
+  fresh.dom.window.close();
 });
 
 test('explicit Play resumes while focused or hovered, including after touch selection', async () => {
