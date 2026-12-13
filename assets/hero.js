@@ -31,7 +31,11 @@
   async function show(index, manual) {
     stop();
     const token = ++request;
-    if (manual) { userPaused = true; renderPause(); }
+    if (manual) {
+      carousel.classList.add('has-motion-consent');
+      userPaused = true;
+      renderPause();
+    }
     const image = slides[index].querySelector('img');
     try {
       if (image?.decode) await image.decode();
@@ -54,7 +58,11 @@
   pause.addEventListener('click', () => {
     userPaused = !userPaused;
     // Explicit playback must work while focus or the pointer remains on Play.
-    if (!userPaused) { focused = false; hovered = false; }
+    if (!userPaused) {
+      carousel.classList.add('has-motion-consent');
+      focused = false;
+      hovered = false;
+    }
     renderPause();
     schedule();
   });
@@ -65,7 +73,10 @@
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', () => {
     // A new system request to reduce motion stops playback again.
-    if (motion.matches) userPaused = true;
+    if (motion.matches) {
+      userPaused = true;
+      carousel.classList.remove('has-motion-consent');
+    }
     renderPause();
     schedule();
   });
