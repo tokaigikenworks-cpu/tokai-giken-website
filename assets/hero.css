@@ -54,5 +54,5 @@
   .brand-slide figcaption small { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .brand-slide, .hero-service-link { transition: none; }
+  .brand-visual:not(.has-motion-consent) .brand-slide, .hero-service-link { transition: none; }
 }

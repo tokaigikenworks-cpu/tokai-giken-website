@@ -29,12 +29,14 @@ function setup(reduced = false) {
 }
 test('auto rotation follows all three domains; manual selection stops rotation', async () => {
   const s = setup();
-  assert.equal(s.active(), 'hero-archive');
-  await s.tick(); assert.equal(s.active(), 'hero-cad');
+  assert.deepEqual([...s.doc.querySelectorAll('[data-hero-slide]')].map(el => el.id), ['hero-cad', 'hero-development', 'hero-archive']);
+  assert.deepEqual([...s.doc.querySelectorAll('[data-hero-select]')].map(el => el.getAttribute('aria-controls')), ['hero-cad', 'hero-development', 'hero-archive']);
+  assert.equal(s.active(), 'hero-cad');
   await s.tick(); assert.equal(s.active(), 'hero-development');
   await s.tick(); assert.equal(s.active(), 'hero-archive');
+  await s.tick(); assert.equal(s.active(), 'hero-cad');
   s.click(2); await s.flush();
-  assert.equal(s.active(), 'hero-development');
+  assert.equal(s.active(), 'hero-archive');
   assert.equal(s.timers.size, 0);
   assert.equal(s.doc.querySelectorAll('[data-hero-select][aria-pressed="true"]').length, 1);
   assert.equal(s.doc.querySelectorAll('[data-hero-slide][aria-hidden="false"]').length, 1);
@@ -44,12 +46,16 @@ test('auto rotation follows all three domains; manual selection stops rotation',
 });
 test('reduced motion disables autoplay, permits manual selection, and tracks preference changes', async () => {
   const s = setup(true);
+  const carousel = s.doc.querySelector('[data-hero-carousel]');
+  assert.equal(carousel.classList.contains('has-motion-consent'), false);
   assert.equal(s.timers.size, 0);
   assert.equal(s.doc.querySelector('[data-hero-pause]').disabled, false);
-  s.click(1); await s.flush(); assert.equal(s.active(), 'hero-cad');
+  s.click(1); await s.flush(); assert.equal(s.active(), 'hero-development');
+  assert.equal(carousel.classList.contains('has-motion-consent'), true);
   s.reduce(false); assert.equal(s.timers.size, 0); // Preserve manual pause.
   s.doc.querySelector('[data-hero-pause]').click(); assert.equal(s.timers.size, 1);
   s.reduce(true); assert.equal(s.timers.size, 0);
+  assert.equal(carousel.classList.contains('has-motion-consent'), false);
   s.dom.window.close();
 });
 
@@ -59,9 +65,10 @@ test('reduced motion starts paused but explicit Play rotates every four seconds 
   assert.equal(s.timers.size, 0);
   assert.equal(play.textContent, '自動切替を再生');
   play.focus(); play.click();
+  assert.equal(s.doc.querySelector('[data-hero-carousel]').classList.contains('has-motion-consent'), true);
   assert.equal(play.textContent, '一時停止');
-  await s.tick(); assert.equal(s.active(), 'hero-cad');
   await s.tick(); assert.equal(s.active(), 'hero-development');
+  await s.tick(); assert.equal(s.active(), 'hero-archive');
   play.click(); assert.equal(s.timers.size, 0);
   s.inView(false); s.inView(true); assert.equal(s.timers.size, 0);
   play.click(); assert.equal(s.timers.size, 1);
@@ -84,7 +91,7 @@ test('explicit Play resumes while focused or hovered, including after touch sele
     const play = s.doc.querySelector('[data-hero-pause]');
     play.focus(); play.click();
     assert.equal(s.timers.size, 1);
-    await s.tick(); assert.equal(s.active(), 'hero-development');
+    await s.tick(); assert.equal(s.active(), 'hero-archive');
     s.dom.window.close();
   }
 });
@@ -104,10 +111,10 @@ test('focus, hover, hidden tabs and offscreen state suspend rotation', () => {
 test('failed or stale image decoding never blanks or overrides a newer selection', async () => {
   const s = setup(); const images = s.doc.querySelectorAll('[data-hero-slide] img');
   images[1].decode = async () => { throw Error('load failed'); };
-  await s.tick(); assert.equal(s.active(), 'hero-archive');
+  await s.tick(); assert.equal(s.active(), 'hero-cad');
   let finish; images[1].decode = () => new Promise(resolve => { finish = resolve; });
   s.click(1); s.click(2); await s.flush();
-  finish(); await s.flush(); assert.equal(s.active(), 'hero-development');
+  finish(); await s.flush(); assert.equal(s.active(), 'hero-archive');
   assert.equal(s.timers.size, 0);
   s.dom.window.close();
 });

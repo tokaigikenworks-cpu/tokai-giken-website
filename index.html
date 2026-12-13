@@ -22,13 +22,13 @@
   <link rel="stylesheet" href="assets/project.css">
   <link rel="stylesheet" href="assets/analytics.css">
   <link rel="stylesheet" href="assets/home.css">
-  <link rel="stylesheet" href="assets/hero.css">
+  <link rel="stylesheet" href="assets/hero.css?v=20261214-2">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="/" aria-label="トカイ技研 トップページ">
       <span class="brand-mark" aria-hidden="true"><img src="assets/images/tokai-giken-mark.png" alt=""></span>
-      <span class="brand-name">トカイ技研<small>TOKAI GIKEN</small></span>
+      <span class="brand-name">トカイ技研<small>-TOKAI　GIKEN-</small></span>
     </a>
     <button class="menu-button" type="button" aria-label="メニューを開く">MENU</button>
     <nav>
@@ -51,24 +51,24 @@
       </div>
       <div class="brand-visual" data-hero-carousel role="region" aria-roledescription="カルーセル" aria-label="トカイ技研の技術領域">
         <div class="brand-stage" aria-live="off">
-          <figure class="brand-slide brand-slide--archive is-active" id="hero-archive" data-hero-slide role="group" aria-label="1 / 3：DIGITAL ARCHIVE">
-            <div class="brand-image"><img src="assets/images/hero-archive.webp" srcset="assets/images/hero-archive-small.webp 640w, assets/images/hero-archive.webp 1200w" sizes="(max-width: 740px) 90vw, 42vw" width="1200" height="1200" fetchpriority="high" alt="胸像の半面を点群で表現した点群イメージ"></div>
-            <figcaption><span>DIGITAL ARCHIVE</span><small>形状の記録・保存 <span class="brand-image-note">／ 点群イメージ</span></small></figcaption>
-          </figure>
-          <figure class="brand-slide brand-slide--cad" id="hero-cad" data-hero-slide role="group" aria-label="2 / 3：CAD DESIGN" aria-hidden="true">
-            <div class="brand-image"><img src="assets/images/hero-cad.webp" srcset="assets/images/hero-cad-small.webp 480w, assets/images/hero-cad.webp 800w" sizes="(max-width: 740px) 94vw, 44vw" width="800" height="800" loading="lazy" decoding="async" fetchpriority="low" alt="自動車の実写とCADモデルを重ねた設計検討"></div>
+          <figure class="brand-slide brand-slide--cad is-active" id="hero-cad" data-hero-slide role="group" aria-label="1 / 3：CAD DESIGN">
+            <div class="brand-image"><img src="assets/images/hero-cad.webp" srcset="assets/images/hero-cad-small.webp 480w, assets/images/hero-cad.webp 800w" sizes="(max-width: 740px) 94vw, 44vw" width="800" height="800" fetchpriority="high" alt="自動車の実写とCADモデルを重ねた設計検討"></div>
             <figcaption><span>CAD DESIGN</span><small>設計・リバースエンジニアリング</small></figcaption>
           </figure>
-          <figure class="brand-slide brand-slide--development" id="hero-development" data-hero-slide role="group" aria-label="3 / 3：PRODUCT DEVELOPMENT" aria-hidden="true">
+          <figure class="brand-slide brand-slide--development" id="hero-development" data-hero-slide role="group" aria-label="2 / 3：PRODUCT DEVELOPMENT" aria-hidden="true">
             <div class="brand-image"><img src="assets/images/hero-development.webp" srcset="assets/images/hero-development-small.webp 510w, assets/images/hero-development.webp 851w" sizes="(max-width: 740px) 48vw, 24vw" width="851" height="1600" loading="lazy" decoding="async" fetchpriority="low" alt="ロケットストーブの全部品を配置した分解アセンブリ"></div>
             <figcaption><span>PRODUCT DEVELOPMENT</span><small>構造設計・組立設計・製品開発</small></figcaption>
+          </figure>
+          <figure class="brand-slide brand-slide--archive" id="hero-archive" data-hero-slide role="group" aria-label="3 / 3：DIGITAL ARCHIVE" aria-hidden="true">
+            <div class="brand-image"><img src="assets/images/hero-archive.webp" srcset="assets/images/hero-archive-small.webp 640w, assets/images/hero-archive.webp 1200w" sizes="(max-width: 740px) 90vw, 42vw" width="1200" height="1200" loading="lazy" decoding="async" fetchpriority="low" alt="胸像の半面を点群で表現した点群イメージ"></div>
+            <figcaption><span>DIGITAL ARCHIVE</span><small>形状の記録・保存 <span class="brand-image-note">／ 点群イメージ</span></small></figcaption>
           </figure>
         </div>
         <div class="brand-controls" data-hero-controls hidden>
           <div class="brand-indicators" role="group" aria-label="表示する技術領域">
-            <button type="button" data-hero-select="0" aria-controls="hero-archive" aria-label="DIGITAL ARCHIVEを表示" aria-pressed="true"><span aria-hidden="true">01</span></button>
-            <button type="button" data-hero-select="1" aria-controls="hero-cad" aria-label="CAD DESIGNを表示" aria-pressed="false"><span aria-hidden="true">02</span></button>
-            <button type="button" data-hero-select="2" aria-controls="hero-development" aria-label="PRODUCT DEVELOPMENTを表示" aria-pressed="false"><span aria-hidden="true">03</span></button>
+            <button type="button" data-hero-select="0" aria-controls="hero-cad" aria-label="CAD DESIGNを表示" aria-pressed="true"><span aria-hidden="true">01</span></button>
+            <button type="button" data-hero-select="1" aria-controls="hero-development" aria-label="PRODUCT DEVELOPMENTを表示" aria-pressed="false"><span aria-hidden="true">02</span></button>
+            <button type="button" data-hero-select="2" aria-controls="hero-archive" aria-label="DIGITAL ARCHIVEを表示" aria-pressed="false"><span aria-hidden="true">03</span></button>
           </div>
           <button class="brand-pause" type="button" data-hero-pause aria-label="画像の自動切り替えを一時停止">一時停止</button>
         </div>
@@ -138,13 +138,13 @@
   <footer>
     <a class="brand" href="/" aria-label="トカイ技研 トップページ">
       <span class="brand-mark" aria-hidden="true"><img src="assets/images/tokai-giken-mark.png" alt=""></span>
-      <span class="brand-name">トカイ技研<small>TOKAI GIKEN</small></span>
+      <span class="brand-name">トカイ技研<small>-TOKAI　GIKEN-</small></span>
     </a>
     <div class="privacy-links"><a class="privacy-link" href="/privacy">プライバシー・アクセス解析</a><button class="analytics-settings" type="button" data-analytics-settings>アクセス解析の設定</button></div>
     <p>© TOKAI GIKEN</p>
   </footer>
   <script src="assets/analytics.js"></script>
   <script src="assets/script.js"></script>
-  <script src="assets/hero.js?v=20261214-1" defer></script>
+  <script src="assets/hero.js?v=20261214-2" defer></script>
 </body>
 </html>
