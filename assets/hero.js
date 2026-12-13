@@ -13,20 +13,20 @@
   let current = 0;
   let timer;
   let request = 0;
-  let userPaused = false;
+  // Respect reduced motion initially, while allowing an explicit Play action.
+  let userPaused = motion.matches;
   let focused = false;
   let hovered = false;
   let visible = true;
-  const canPlay = () => !motion.matches && !userPaused && !focused && !hovered && visible && !document.hidden;
+  const canPlay = () => !userPaused && !focused && !hovered && visible && !document.hidden;
   const stop = () => { window.clearTimeout(timer); timer = undefined; };
   const schedule = () => {
     stop();
     if (canPlay()) timer = window.setTimeout(() => show((current + 1) % slides.length, false), rotationInterval);
   };
   const renderPause = () => {
-    pause.disabled = motion.matches;
-    pause.textContent = motion.matches ? '自動切替なし' : userPaused ? '再生' : '一時停止';
-    pause.setAttribute('aria-label', motion.matches ? '動きを減らす設定のため自動切り替えは停止中' : userPaused ? '画像の自動切り替えを再開' : '画像の自動切り替えを一時停止');
+    pause.textContent = userPaused ? '自動切替を再生' : '一時停止';
+    pause.setAttribute('aria-label', userPaused ? '画像の自動切り替えを再開' : '画像の自動切り替えを一時停止');
   };
   async function show(index, manual) {
     stop();
@@ -63,7 +63,12 @@
   carousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
   carousel.addEventListener('pointerleave', () => { hovered = false; schedule(); });
   document.addEventListener('visibilitychange', schedule);
-  motion.addEventListener('change', () => { renderPause(); schedule(); });
+  motion.addEventListener('change', () => {
+    // A new system request to reduce motion stops playback again.
+    if (motion.matches) userPaused = true;
+    renderPause();
+    schedule();
+  });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); });
     observer.observe(carousel);
