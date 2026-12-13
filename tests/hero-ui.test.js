@@ -22,7 +22,7 @@ function setup(reduced = false) {
   return { dom, win, doc, timers, flush,
     active: () => doc.querySelector('.brand-slide.is-active').id,
     click: index => doc.querySelectorAll('[data-hero-select]')[index].click(),
-    tick: async () => { const [id, timer] = timers.entries().next().value; timers.delete(id); assert.equal(timer.delay, 6000); await timer.callback(); },
+    tick: async () => { const [id, timer] = timers.entries().next().value; timers.delete(id); assert.equal(timer.delay, 4000); await timer.callback(); },
     reduce: value => { motion.matches = value; changeMotion(); },
     inView: value => visibility([{ isIntersecting: value }])
   };
@@ -51,6 +51,23 @@ test('reduced motion disables autoplay, permits manual selection, and tracks pre
   s.doc.querySelector('[data-hero-pause]').click(); assert.equal(s.timers.size, 1);
   s.reduce(true); assert.equal(s.timers.size, 0);
   s.dom.window.close();
+});
+
+test('explicit Play resumes while focused or hovered, including after touch selection', async () => {
+  for (const pointerType of ['touch', 'mouse']) {
+    const s = setup();
+    const carousel = s.doc.querySelector('[data-hero-carousel]');
+    const enter = new s.win.Event('pointerenter'); enter.pointerType = pointerType;
+    carousel.dispatchEvent(enter);
+    assert.equal(s.timers.size, pointerType === 'mouse' ? 0 : 1);
+    s.doc.querySelector('[data-hero-select]').focus();
+    s.click(1); await s.flush();
+    const play = s.doc.querySelector('[data-hero-pause]');
+    play.focus(); play.click();
+    assert.equal(s.timers.size, 1);
+    await s.tick(); assert.equal(s.active(), 'hero-development');
+    s.dom.window.close();
+  }
 });
 test('focus, hover, hidden tabs and offscreen state suspend rotation', () => {
   const s = setup(); const carousel = s.doc.querySelector('[data-hero-carousel]');

@@ -526,7 +526,8 @@
 .brand-name small {
   align-self: flex-start;
   margin: 4px 0 0;
-  padding: 0;
+  /* Align Latin lettering with the visible left edge of the Japanese glyph. */
+  padding: 0 0 0 2px;
   text-align: left;
 }
 .process-heading {

@@ -9,6 +9,7 @@
   const status = carousel.querySelector('[data-hero-status]');
   if (slides.length < 2 || selectors.length !== slides.length || !controls || !pause) return;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const rotationInterval = 4000; // Shared by desktop and mobile.
   let current = 0;
   let timer;
   let request = 0;
@@ -20,7 +21,7 @@
   const stop = () => { window.clearTimeout(timer); timer = undefined; };
   const schedule = () => {
     stop();
-    if (canPlay()) timer = window.setTimeout(() => show((current + 1) % slides.length, false), 6000);
+    if (canPlay()) timer = window.setTimeout(() => show((current + 1) % slides.length, false), rotationInterval);
   };
   const renderPause = () => {
     pause.disabled = motion.matches;
@@ -50,7 +51,13 @@
     schedule();
   }
   selectors.forEach((button, index) => button.addEventListener('click', () => show(index, true)));
-  pause.addEventListener('click', () => { userPaused = !userPaused; renderPause(); schedule(); });
+  pause.addEventListener('click', () => {
+    userPaused = !userPaused;
+    // Explicit playback must work while focus or the pointer remains on Play.
+    if (!userPaused) { focused = false; hovered = false; }
+    renderPause();
+    schedule();
+  });
   carousel.addEventListener('focusin', () => { focused = true; schedule(); });
   carousel.addEventListener('focusout', event => { focused = carousel.contains(event.relatedTarget); schedule(); });
   carousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } });
